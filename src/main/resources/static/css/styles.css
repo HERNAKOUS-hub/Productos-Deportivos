@@ -1,0 +1,252 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #2a1f1a 0%, #3d2817 50%, #1a1410 100%);
+    color: #e8d4b0;
+    font-family: 'Georgia', 'Courier New', serif;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Textura de fondo estilo metal oxidado */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.05) 0px,
+            rgba(0, 0, 0, 0.05) 1px,
+            transparent 1px,
+            transparent 2px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.03) 0px,
+            rgba(0, 0, 0, 0.03) 1px,
+            transparent 1px,
+            transparent 2px
+        );
+    pointer-events: none;
+    z-index: 1;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Encabezado con estilo steampunk */
+header {
+    background: linear-gradient(135deg, #1a1410 0%, #2a1f1a 50%, #3d2817 100%);
+    border-bottom: 4px solid #c17a4a;
+    padding: 40px 20px;
+    margin-bottom: 30px;
+    position: relative;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 
+                0 10px 30px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    overflow: hidden;
+}
+
+header::before {
+    content: '⚙ ⚙ ⚙';
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+    font-size: 20px;
+    color: rgba(193, 122, 74, 0.3);
+    letter-spacing: 20px;
+    animation: rotateCog 20s linear infinite;
+}
+
+header::after {
+    content: '⚙ ⚙ ⚙';
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    font-size: 20px;
+    color: rgba(193, 122, 74, 0.3);
+    letter-spacing: 20px;
+    animation: rotateCogReverse 20s linear infinite;
+}
+
+@keyframes rotateCog {
+    from {
+        transform: rotateZ(0deg);
+    }
+    to {
+        transform: rotateZ(360deg);
+    }
+}
+
+@keyframes rotateCogReverse {
+    from {
+        transform: rotateZ(0deg);
+    }
+    to {
+        transform: rotateZ(-360deg);
+    }
+}
+
+header h1 {
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: #d4a574;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7),
+                 0 0 20px rgba(193, 122, 74, 0.5);
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 10;
+    margin: 20px 0;
+    font-variant: small-caps;
+    text-transform: uppercase;
+}
+
+header h1::before {
+    content: '⚡ ';
+    color: #c17a4a;
+}
+
+header h1::after {
+    content: ' ⚡';
+    color: #c17a4a;
+}
+
+/* Decoradores steampunk */
+.steampunk-border {
+    position: relative;
+    border: 3px solid #8b6f47;
+    background-color: rgba(42, 31, 26, 0.8);
+    padding: 30px;
+    margin: 30px 0;
+    border-radius: 5px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.steampunk-border::before,
+.steampunk-border::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #c17a4a;
+    border-radius: 50%;
+}
+
+.steampunk-border::before {
+    top: -10px;
+    left: 20px;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.steampunk-border::after {
+    bottom: -10px;
+    right: 20px;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Tuercas decorativas en las esquinas */
+.corner-bolt {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: radial-gradient(circle at 30% 30%, #e8d4b0, #8b6f47);
+    border-radius: 50%;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5), 
+                0 0 5px rgba(193, 122, 74, 0.3);
+}
+
+.corner-bolt::before {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 8px;
+    background-color: #3d2817;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.steampunk-border .corner-bolt:nth-child(1) {
+    top: -7px;
+    left: -7px;
+}
+
+.steampunk-border .corner-bolt:nth-child(2) {
+    top: -7px;
+    right: -7px;
+}
+
+.steampunk-border .corner-bolt:nth-child(3) {
+    bottom: -7px;
+    left: -7px;
+}
+
+.steampunk-border .corner-bolt:nth-child(4) {
+    bottom: -7px;
+    right: -7px;
+}
+
+/* Subtítulo */
+.subtitle {
+    color: #c17a4a;
+    font-size: 1.2rem;
+    font-style: italic;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+/* Enlaces con estilo steampunk */
+a {
+    color: #d4a574;
+    text-decoration: none;
+    border-bottom: 2px solid #c17a4a;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: #e8d4b0;
+    text-shadow: 0 0 10px rgba(193, 122, 74, 0.7);
+    border-bottom-color: #e8d4b0;
+}
+
+/* Botones con estilo steampunk */
+.btn-steampunk {
+    background: linear-gradient(135deg, #8b6f47 0%, #c17a4a 50%, #8b6f47 100%);
+    color: #e8d4b0;
+    border: 2px solid #3d2817;
+    border-radius: 3px;
+    padding: 10px 25px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-steampunk:hover {
+    background: linear-gradient(135deg, #c17a4a 0%, #e8d4b0 50%, #c17a4a 100%);
+    color: #1a1410;
+    box-shadow: 0 8px 20px rgba(193, 122, 74, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Línea decorativa */
+.divider {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #c17a4a, transparent);
+    margin: 30px 0;
+}
